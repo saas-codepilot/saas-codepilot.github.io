@@ -108,6 +108,7 @@ function initPortfolioEngine() {
   const phrases = [
     'High-Converting WordPress Sites',
     'Scalable Shopify E-Commerce Stores',
+    'AI-Powered WhatsApp CRM Platforms',
     'Google Flow AI Character Videos',
     'AI Product Creatives & Ad Reels',
     '4-Platform Social Media Growth',
@@ -903,8 +904,10 @@ function initPortfolioEngine() {
     const panel = targetId ? document.getElementById(targetId) : null;
     if (!panel) continue;
 
-    // Start collapsed with hidden="until-found" on Mobile/Tablet (Desktop CSS keeps it visible)
-    setReadmorePanelState(btn, panel, window.innerWidth > 1024);
+    // Start collapsed with hidden="until-found" on Mobile/Tablet, or always when marked `readmoreAlways`
+    const startExpanded =
+      btn.dataset.readmoreAlways === 'true' ? false : window.innerWidth > 1024;
+    setReadmorePanelState(btn, panel, startExpanded);
 
     btn.addEventListener('click', () => {
       const isCurrentlyExpanded = btn.getAttribute('aria-expanded') === 'true';
@@ -931,34 +934,229 @@ function initPortfolioEngine() {
     });
   }
 
-  // Full-Screen High-Res Image Lightbox for Drift App UI (and Tappable Previews)
+  // Full-Screen High-Res Image Lightbox + Jawab AI 8-Screenshot Interactive Gallery
   const lightboxDialog = document.getElementById('image-lightbox-dialog');
   const lightboxImg = document.getElementById('lightbox-dialog-img');
   const lightboxTitle = document.getElementById('lightbox-dialog-title');
+  const lightboxBadge = document.getElementById('lightbox-dialog-badge');
   const lightboxCaption = document.getElementById('lightbox-dialog-caption');
+  const lightboxToolbar = document.getElementById('lightbox-gallery-toolbar');
+  const lightboxCounterText = document.getElementById('lightbox-counter-text');
+  const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
+  const lightboxNextBtn = document.getElementById('lightbox-next-btn');
+  const lightboxThumbs = document.getElementById('lightbox-thumbs');
+  const lightboxActionLink = document.getElementById('lightbox-action-link');
+  const lightboxActionText = document.getElementById('lightbox-action-text');
   const driftImageTrigger = document.getElementById('drift-image-trigger');
 
+  const jawabGallerySlides = [
+    {
+      src: 'assets/images/jawab/01-home-desktop.webp',
+      label: '01 Home (Light)',
+      title: 'Jawab AI — Home Dashboard (Light Theme)',
+      alt: 'Jawab AI WhatsApp CRM dashboard with AI replies, bookings and message analytics',
+      caption: 'Live overview of WhatsApp chats, 3-language AI replies, bookings revenue, and 14-day message analytics (screenshots show demo data for a sample housing society).'
+    },
+    {
+      src: 'assets/images/jawab/02-chats-desktop.webp',
+      label: '02 AI Auto-Reply',
+      title: 'Jawab AI — Automated Replies in Roman Urdu, Urdu & English',
+      alt: 'Jawab AI inbox showing an AI auto-reply in Roman Urdu to a property enquiry',
+      caption: 'AI answers property enquiries instantly in Roman Urdu with plot rates, payment plans, and human handoff controls (screenshots show demo data for a sample housing society).'
+    },
+    {
+      src: 'assets/images/jawab/03-chats-desktop-dark.webp',
+      label: '03 Team Inbox Dark',
+      title: 'Jawab AI — Real-Time Team Inbox (Dark Mode)',
+      alt: 'Jawab AI chat in dark mode with lead stage, tags and a paid booking',
+      caption: 'Live team inbox with lead stage pipelines, tags, unread counts, follow-up reminders, and linked bookings (screenshots show demo data for a sample housing society).'
+    },
+    {
+      src: 'assets/images/jawab/04-projects-desktop.webp',
+      label: '04 Projects',
+      title: 'Jawab AI — Real-Estate Projects & Payment Plans',
+      alt: 'Real-estate projects with plot prices and payment plans in Jawab AI',
+      caption: 'Structured real-estate inventory with plot pricing and payment plans that AI references live during chats (screenshots show demo data for a sample housing society).'
+    },
+    {
+      src: 'assets/images/jawab/05-bookings-desktop.webp',
+      label: '05 Bookings',
+      title: 'Jawab AI — Bookings Pipeline (Pending · Paid · Completed)',
+      alt: 'Jawab AI bookings page with pending, paid and completed statuses',
+      caption: 'Automated chat-to-booking workflow tracking deals from Pending to Paid to Completed (screenshots show demo data for a sample housing society).'
+    },
+    {
+      src: 'assets/images/jawab/06-chat-mobile.webp',
+      label: '06 Mobile Chat',
+      title: 'Jawab AI Mobile — Overseas Buyer Auto-Reply',
+      alt: 'Jawab AI on mobile: AI answering an overseas buyer on WhatsApp',
+      caption: 'WhatsApp-style responsive chat screen answering an overseas buyer in real time (screenshots show demo data for a sample housing society).'
+    },
+    {
+      src: 'assets/images/jawab/07-home-mobile.webp',
+      label: '07 Mobile Home',
+      title: 'Jawab AI Mobile — Responsive Owner Dashboard',
+      alt: 'Jawab AI dashboard home on a mobile phone',
+      caption: 'Full CRM analytics, alerts, and booking metrics tailored for mobile screens (screenshots show demo data for a sample housing society).'
+    },
+    {
+      src: 'assets/images/jawab/08-home-desktop-dark.webp',
+      label: '08 Home (Dark)',
+      title: 'Jawab AI — Home Dashboard (Dark Theme)',
+      alt: 'Jawab AI dashboard home in dark mode',
+      caption: 'Complete dashboard experience in dark mode with live activity metrics (screenshots show demo data for a sample housing society).'
+    }
+  ];
+
+  let activeGalleryIndex = -1;
+
   if (lightboxDialog) {
+    lightboxDialog.addEventListener('close', () => {
+      lightboxDialog.returnValue = '';
+      activeGalleryIndex = -1;
+    });
+
     if (!('closedBy' in HTMLDialogElement.prototype)) {
-      lightboxDialog.addEventListener('click', (event) => {
-        if (event.target !== lightboxDialog) return;
-        const rect = lightboxDialog.getBoundingClientRect();
-        const isInside =
-          rect.top <= event.clientY &&
-          event.clientY <= rect.top + rect.height &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.left + rect.width;
-        if (!isInside) lightboxDialog.close();
+      let pressedOutsideLightbox = false;
+      const isOutsideRect = (e, el) => {
+        const rect = el.getBoundingClientRect();
+        return (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        );
+      };
+      lightboxDialog.addEventListener('pointerdown', (e) => {
+        pressedOutsideLightbox = e.target === lightboxDialog && isOutsideRect(e, lightboxDialog);
+      });
+      lightboxDialog.addEventListener('pointerup', (e) => {
+        if (pressedOutsideLightbox && e.target === lightboxDialog && isOutsideRect(e, lightboxDialog)) {
+          lightboxDialog.close();
+        }
       });
     }
 
+    function renderJawabSlide(index) {
+      const safeIndex =
+        ((index % jawabGallerySlides.length) + jawabGallerySlides.length) %
+        jawabGallerySlides.length;
+      activeGalleryIndex = safeIndex;
+      const slide = jawabGallerySlides[safeIndex];
+
+      if (lightboxBadge) {
+        lightboxBadge.textContent = '🤖 Jawab AI — Dashboard Screenshot Gallery';
+      }
+      if (lightboxImg) {
+        lightboxImg.src = slide.src;
+        lightboxImg.alt = slide.alt;
+      }
+      if (lightboxTitle) lightboxTitle.textContent = slide.title;
+      if (lightboxCaption) lightboxCaption.textContent = slide.caption;
+      if (lightboxCounterText) {
+        lightboxCounterText.textContent = `Screenshot ${safeIndex + 1} / ${jawabGallerySlides.length}`;
+      }
+      if (lightboxToolbar) lightboxToolbar.hidden = false;
+      if (lightboxThumbs) {
+        lightboxThumbs.hidden = false;
+        const thumbButtons = lightboxThumbs.querySelectorAll('.lightbox-thumb-btn');
+        thumbButtons.forEach((thumbBtn, idx) => {
+          const isActive = idx === safeIndex;
+          thumbBtn.classList.toggle('is-active', isActive);
+          thumbBtn.setAttribute('aria-current', isActive ? 'true' : 'false');
+          if (isActive) {
+            thumbBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+          }
+        });
+      }
+      if (lightboxActionLink) {
+        lightboxActionLink.href =
+          'https://wa.me/923197034704?text=Hi%20Hannan%2C%20I%20would%20like%20to%20discuss%20a%20similar%20WhatsApp%20AI%20CRM%20project%20like%20Jawab%20AI.';
+      }
+      if (lightboxActionText) {
+        lightboxActionText.textContent = 'Discuss a Similar Project ↗';
+      }
+    }
+
+    if (lightboxThumbs) {
+      lightboxThumbs.innerHTML = jawabGallerySlides
+        .map(
+          (slide, idx) =>
+            `<button type="button" class="lightbox-thumb-btn" data-gallery-idx="${idx}" aria-label="View screenshot ${idx + 1}: ${slide.label}">` +
+            `<img src="${slide.src}" alt="${slide.alt}" loading="lazy" decoding="async">` +
+            '</button>'
+        )
+        .join('');
+
+      for (const thumbBtn of lightboxThumbs.querySelectorAll('[data-gallery-idx]')) {
+        thumbBtn.addEventListener('click', () => {
+          renderJawabSlide(Number(thumbBtn.dataset.galleryIdx || 0));
+        });
+      }
+    }
+
+    if (lightboxPrevBtn) {
+      lightboxPrevBtn.addEventListener('click', () => {
+        if (activeGalleryIndex >= 0) renderJawabSlide(activeGalleryIndex - 1);
+      });
+    }
+
+    if (lightboxNextBtn) {
+      lightboxNextBtn.addEventListener('click', () => {
+        if (activeGalleryIndex >= 0) renderJawabSlide(activeGalleryIndex + 1);
+      });
+    }
+
+    lightboxDialog.addEventListener('keydown', (e) => {
+      if (activeGalleryIndex < 0) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        renderJawabSlide(activeGalleryIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        renderJawabSlide(activeGalleryIndex + 1);
+      }
+    });
+
+    function openJawabGallery(startIndex = 0) {
+      renderJawabSlide(startIndex);
+      if (!lightboxDialog.open) lightboxDialog.showModal();
+    }
+
+    for (const trigger of document.querySelectorAll('[data-open-jawab-gallery]')) {
+      const launchGallery = () => {
+        openJawabGallery(Number(trigger.dataset.openJawabGallery || 0));
+      };
+      trigger.addEventListener('click', launchGallery);
+      if (trigger.tagName !== 'BUTTON' && trigger.tagName !== 'A') {
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            launchGallery();
+          }
+        });
+      }
+    }
+
     function openImageLightbox(src, title, caption) {
+      activeGalleryIndex = -1;
+      if (lightboxToolbar) lightboxToolbar.hidden = true;
+      if (lightboxThumbs) lightboxThumbs.hidden = true;
+      if (lightboxBadge) {
+        lightboxBadge.textContent = '🔍 Full-Resolution UI Inspection';
+      }
       if (lightboxImg && src) {
         lightboxImg.src = src;
         lightboxImg.alt = title || 'Full resolution preview';
       }
       if (lightboxTitle && title) lightboxTitle.textContent = title;
       if (lightboxCaption) lightboxCaption.textContent = caption || '';
+      if (lightboxActionLink) {
+        lightboxActionLink.href = 'https://github.com/saas-codepilot/Drift';
+      }
+      if (lightboxActionText) {
+        lightboxActionText.textContent = 'View Repository on GitHub ↗';
+      }
       lightboxDialog.showModal();
     }
 

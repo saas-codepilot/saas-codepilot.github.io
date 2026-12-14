@@ -284,9 +284,9 @@ body {
 .nav-links a {
   text-decoration: none;
   color: var(--text-secondary);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 8px 13px;
+  padding: 8px 11px;
   border-radius: var(--radius-pill);
   transition: color 0.2s ease, background 0.2s ease;
   white-space: nowrap;
@@ -637,26 +637,48 @@ section {
 
 .hero-stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
 }
 
 .stat-glass-pill {
-  padding: 16px 14px;
+  padding: 15px 10px;
   border-radius: var(--radius-lg);
   background: var(--surface-glass);
   border: 1px solid var(--border-glass);
   text-align: center;
   box-shadow: var(--shadow-spatial);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-glass-pill--highlight {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: linear-gradient(145deg, rgba(6, 78, 59, 0.35) 0%, rgba(13, 20, 40, 0.78) 100%);
+}
+
+body.light-mode .stat-glass-pill--highlight {
+  background: linear-gradient(145deg, rgba(236, 253, 245, 0.96) 0%, rgba(255, 255, 255, 0.94) 100%);
+  border-color: rgba(16, 185, 129, 0.48);
 }
 
 .stat-number {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: var(--accent-cyan);
   line-height: 1.1;
+}
+
+.stat-number--crm {
+  font-size: 1.24rem;
+  color: #34d399;
+}
+
+body.light-mode .stat-number--crm {
+  color: #047857;
 }
 
 .stat-label {
@@ -1034,6 +1056,11 @@ section {
   color: #c084fc;
 }
 
+.tag-chip--emerald {
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #34d399;
+}
+
 body.light-mode .tag-chip {
   background: rgba(15, 23, 42, 0.055);
   border-color: rgba(15, 23, 42, 0.15);
@@ -1044,6 +1071,256 @@ body.light-mode .tag-chip--violet {
   background: rgba(139, 92, 246, 0.12);
   border-color: rgba(109, 40, 217, 0.45);
   color: #6d28d9;
+}
+
+body.light-mode .tag-chip--emerald {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(4, 120, 87, 0.42);
+  color: #047857;
+}
+
+/* ==========================================================================
+   FLAGSHIP AI SAAS SPOTLIGHT: JAWAB AI — WHATSAPP AI CRM
+   ========================================================================== */
+.jawab-spotlight {
+  border-color: rgba(16, 185, 129, 0.42);
+  background: linear-gradient(135deg, rgba(12, 26, 44, 0.9) 0%, rgba(15, 23, 42, 0.88) 100%);
+  margin-bottom: 26px;
+}
+
+body.light-mode .jawab-spotlight {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(236, 253, 245, 0.93) 100%);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.jawab-short-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.site-readmore-btn--always {
+  display: inline-flex;
+}
+
+.jawab-bullets-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 4px 0 20px;
+}
+
+.jawab-bullets-list li {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.jawab-bullets-list li strong {
+  color: var(--accent-cyan);
+  display: block;
+  margin-bottom: 2px;
+}
+
+body.light-mode .jawab-bullets-list li {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(16, 185, 129, 0.25);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+body.light-mode .jawab-bullets-list li strong {
+  color: #047857;
+}
+
+.jawab-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jawab-main-preview {
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+.jawab-demo-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.jawab-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.jawab-feature-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.jawab-feature-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+  background: #040814;
+  aspect-ratio: 16 / 10;
+  cursor: zoom-in;
+}
+
+.jawab-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.jawab-feature-media:hover img {
+  transform: scale(1.03);
+}
+
+.jawab-dual-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jawab-dual-media--phones {
+  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.14), rgba(2, 6, 23, 0.55));
+  border-radius: 14px;
+  padding: 10px;
+  border: 1px solid var(--border-glass);
+}
+
+body.light-mode .jawab-dual-media--phones {
+  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12), rgba(241, 245, 255, 0.9));
+}
+
+.jawab-phone-thumb {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  background: #020617;
+  aspect-ratio: 9 / 17.5;
+  max-height: 290px;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 156px;
+  cursor: zoom-in;
+}
+
+.jawab-phone-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.jawab-phone-thumb:hover img {
+  transform: scale(1.03);
+}
+
+.jawab-media-zoom-chip {
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(2, 6, 23, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+  font-size: 0.68rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.jawab-feature-body {
+  padding: 14px 4px 4px;
+}
+
+.jawab-feature-body h4 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.jawab-feature-body p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.jawab-case-study {
+  padding: 24px 28px;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.jawab-case-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.jawab-case-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+}
+
+.jawab-case-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jawab-case-item {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+}
+
+body.light-mode .jawab-case-item {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(2, 132, 199, 0.22);
+}
+
+.jawab-case-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-cyan);
+  margin-bottom: 5px;
+}
+
+body.light-mode .jawab-case-label {
+  color: #0284c7;
+}
+
+.jawab-case-item p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
 }
 
 .drift-spotlight {
@@ -2000,11 +2277,57 @@ dialog.Drawer::backdrop {
 
 .lightbox-footer-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--border-glass);
+}
+
+.lightbox-gallery-toolbar:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lightbox-thumbs:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px 2px;
+  scrollbar-width: thin;
+}
+
+.lightbox-thumb-btn {
+  flex: 0 0 auto;
+  width: 82px;
+  height: 52px;
+  border-radius: 10px;
+  padding: 2px;
+  border: 2px solid var(--border-glass);
+  background: #020617;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.68;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+}
+
+.lightbox-thumb-btn.is-active,
+.lightbox-thumb-btn:hover {
+  opacity: 1;
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
 }
 
 /* Floating Animated Back-To-Top Glass Button with SVG Progress Ring */
@@ -2117,12 +2440,12 @@ body.light-mode .ring-track {
    RESPONSIVE BREAKPOINTS (DESKTOP, TABLET, SPLIT-SCREEN & MOBILE)
    ========================================================================== */
 @media (min-width: 1025px) {
-  .site-readmore-btn,
+  .site-readmore-btn:not(.site-readmore-btn--always),
   .spokesperson-readmore-btn {
     display: none !important;
   }
 
-  .collapsible-panel[hidden] {
+  .collapsible-panel:not(#jawab-more-specs)[hidden] {
     content-visibility: visible !important;
     max-height: none !important;
     opacity: 1 !important;
@@ -2138,7 +2461,7 @@ body.light-mode .ring-track {
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .nav-links {
     display: none;
   }
@@ -2159,8 +2482,13 @@ body.light-mode .ring-track {
   }
 
   .creatives-bento-grid,
-  .simulator-output-grid {
+  .simulator-output-grid,
+  .jawab-case-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .jawab-bullets-list {
+    grid-template-columns: 1fr;
   }
 
   /* Ensure strictly ONE portrait and ONE name across Tablet & Mobile (<= 1024px) */
@@ -2389,6 +2717,28 @@ body.light-mode .ring-track {
   .hero-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .stat-glass-pill--highlight {
+    grid-column: 1 / -1;
+  }
+
+  .jawab-features-grid,
+  .jawab-case-grid,
+  .jawab-dual-media {
+    grid-template-columns: 1fr;
+  }
+
+  .jawab-dual-media--phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jawab-feature-card {
+    padding: 13px;
+  }
+
+  .jawab-case-study {
+    padding: 18px 15px;
   }
 
   .stat-glass-pill {
@@ -2649,7 +2999,7 @@ body.light-mode .ring-track {
     flex-grow: 0;
   }
 
-  .project-tags {
+  .project-glass-card .project-tags {
     gap: 5px;
     margin-bottom: 10px;
     max-height: 52px;

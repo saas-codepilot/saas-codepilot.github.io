@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Main Spatial 3D Glassmorphism Stylesheet (Cache-Busted) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=4.1">
+  <link rel="stylesheet" href="assets/css/style.css?v=5.0">
 </head>
 <body>
 
@@ -44,9 +44,10 @@
     <nav aria-label="Primary Navigation">
       <ul class="nav-links">
         <li><a href="#projects">Web &amp; Shopify</a></li>
-        <li><a href="#drift-app">Drift (.NET 8 App)</a></li>
-        <li><a href="#ai-studio">AI Video &amp; Social Studio</a></li>
-        <li><a href="#experience">Experience &amp; Skills</a></li>
+        <li><a href="#jawab-ai">Jawab AI CRM</a></li>
+        <li><a href="#drift-app">Drift App</a></li>
+        <li><a href="#ai-studio">AI Studio</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -83,6 +84,7 @@
         </div>
         <ul class="drawer-nav-list">
           <li><a href="#projects" class="drawer-link">🌐 Web &amp; Shopify Portfolio</a></li>
+          <li><a href="#jawab-ai" class="drawer-link">🤖 Jawab AI — WhatsApp CRM</a></li>
           <li><a href="#drift-app" class="drawer-link">💻 Drift (.NET 8 Desktop App)</a></li>
           <li><a href="#ai-studio" class="drawer-link">🎬 AI Video &amp; Social Studio</a></li>
           <li><a href="#experience" class="drawer-link">🎓 Experience &amp; Skills</a></li>
@@ -142,6 +144,9 @@
               <span>Explore Live Websites (9)</span>
               <span aria-hidden="true">↓</span>
             </a>
+            <a href="#jawab-ai" class="btn-glass">
+              <span>🤖 Jawab AI — WhatsApp CRM</span>
+            </a>
             <a href="#ai-studio" class="btn-glass">
               <span>🎬 Watch AI Videos &amp; Creatives</span>
             </a>
@@ -158,6 +163,10 @@
             <div class="stat-glass-pill">
               <span class="stat-number">1,600+</span>
               <span class="stat-label">CI/CD Automated Tests</span>
+            </div>
+            <div class="stat-glass-pill stat-glass-pill--highlight">
+              <span class="stat-number stat-number--crm">Jawab AI</span>
+              <span class="stat-label">WhatsApp AI CRM</span>
             </div>
             <div class="stat-glass-pill">
               <span class="stat-number">4-Platform</span>
@@ -978,7 +987,7 @@
                 <button type="button" id="deck-reset-btn" class="btn-glass btn-primary-aurora">
                   <span>🔄 Reset Projects</span>
                 </button>
-                <a href="#drift-app" id="deck-godown-btn" class="btn-glass">
+                <a href="#jawab-ai" id="deck-godown-btn" class="btn-glass">
                   <span>↓ Go Down to Next Section</span>
                 </a>
               </div>
@@ -989,7 +998,214 @@
     </section>
 
     <!-- ====================================================================
-         3. FLAGSHIP AI-ENGINEERED DESKTOP APP: DRIFT (.NET 8 / WPF)
+         3. FLAGSHIP AI-POWERED SAAS PRODUCT: JAWAB AI — WHATSAPP AI CRM
+         Showcases the full-stack Next.js 16 + TypeScript + Supabase CRM with
+         8 optimized WebP screenshots, interactive gallery modal, Read More, and case study.
+         ==================================================================== -->
+    <section id="jawab-ai" class="heavy-section-deferred">
+      <div class="container">
+        <div class="section-header">
+          <div class="pill-badge">🤖 AI-Powered SaaS Engineering</div>
+          <h2 class="section-title">Jawab AI — <span class="gradient-text">WhatsApp AI CRM for Businesses</span></h2>
+          <p class="section-subtitle">
+            Jawab AI is a full-stack CRM built with Next.js 16, TypeScript and Supabase. It connects a business's WhatsApp and answers customers automatically with AI in Urdu, Roman Urdu and English. It also turns every chat into bookings, leads and campaigns, all from one real-time dashboard.
+          </p>
+        </div>
+
+        <!-- Primary Spotlight Card (Mirrors Drift Section Structure) -->
+        <div class="glass-card-3d drift-spotlight jawab-spotlight" data-tilt data-tilt-max="4">
+          <div class="drift-grid">
+
+            <!-- Left Column: Architecture, Stack & Expanded Read More Details -->
+            <div>
+              <div class="project-tags" style="margin-bottom: 12px;">
+                <span class="tag-chip tag-chip--emerald">Next.js 16</span>
+                <span class="tag-chip">TypeScript</span>
+                <span class="tag-chip">Supabase (Postgres · Realtime · Storage)</span>
+                <span class="tag-chip">WhatsApp Cloud API</span>
+                <span class="tag-chip">Evolution API / Baileys</span>
+                <span class="tag-chip tag-chip--violet">Gemini &amp; Groq AI</span>
+                <span class="tag-chip">Tailwind CSS</span>
+                <span class="tag-chip">Cloudflare Tunnel</span>
+              </div>
+
+              <h3 class="drift-headline">
+                AI Auto-Reply Engine &amp; Real-Time WhatsApp Inbox
+              </h3>
+              <p class="jawab-short-desc">
+                Jawab AI was built in structured phases, from WhatsApp gateway setup to a production-ready dashboard. It combines an AI reply worker, live message sync and database-level automation, and stays secure and fast on a near-zero hosting budget.
+              </p>
+
+              <!-- Always-available Read More / Read Less toggle for deep architectural bullets -->
+              <button type="button"
+                id="jawab-readmore-btn"
+                class="btn-glass btn-sm site-readmore-btn site-readmore-btn--always"
+                data-readmore-target="jawab-more-specs"
+                data-readmore-always="true"
+                data-label-more="Read More"
+                data-label-less="Read Less"
+                aria-expanded="false"
+                aria-controls="jawab-more-specs">
+                <span class="readmore-btn-text">Read More</span>
+                <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
+              </button>
+
+              <div id="jawab-more-specs" class="collapsible-panel jawab-more-specs" hidden="until-found">
+                <ul class="jawab-bullets-list">
+                  <li><strong>Smart contact handling:</strong> handles WhatsApp's hidden-number contacts and merges them automatically when the real number appears.</li>
+                  <li><strong>Database automation:</strong> history import, contact merging and account cleanup run as secure Postgres functions.</li>
+                  <li><strong>Real-time everything:</strong> new messages, bookings and alerts appear instantly through Supabase Realtime.</li>
+                  <li><strong>Two numbers plus the official API:</strong> a main number for customers and a separate bulk number for campaigns, with support for Meta's WhatsApp Cloud API.</li>
+                  <li><strong>Built-in simulator:</strong> test AI replies and campaigns without a real WhatsApp number.</li>
+                  <li><strong>Light and dark themes:</strong> with a WhatsApp-style chat view on mobile.</li>
+                  <li><strong>Secure by design:</strong> password-protected dashboard behind Cloudflare, and the WhatsApp gateway is never exposed to the internet.</li>
+                  <li><strong>Budget-first:</strong> runs on free tiers and self-hosting, for about PKR 2,000 a month in total.</li>
+                </ul>
+              </div>
+
+              <div class="drift-cta-row">
+                <button type="button" id="jawab-gallery-btn" class="btn-glass btn-primary-aurora" data-open-jawab-gallery="0">
+                  <span>View Dashboard Screenshots 🔍</span>
+                </button>
+                <a href="https://wa.me/923197034704?text=Hi%20Hannan%2C%20I%20would%20like%20to%20discuss%20a%20similar%20WhatsApp%20AI%20CRM%20project%20like%20Jawab%20AI." target="_blank" rel="noopener" class="btn-glass">
+                  <span>Discuss a Similar Project</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Main Jawab AI Dashboard Screenshot (Tappable Fullscreen / 8-Image Gallery Trigger) -->
+            <div class="jawab-preview-col">
+              <div class="drift-visualizer-preview jawab-main-preview"
+                id="jawab-main-image-trigger"
+                role="button"
+                tabindex="0"
+                aria-label="Tap to view Jawab AI dashboard screenshot gallery"
+                data-open-jawab-gallery="0">
+                <div class="drift-dynamic-island">
+                  <div class="eq-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <span>Jawab AI Dashboard • AI Replies • Bookings • Live Analytics</span>
+                </div>
+                <img src="assets/images/jawab/01-home-desktop.webp" alt="Jawab AI WhatsApp CRM dashboard with AI replies, bookings and message analytics" width="1440" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block;">
+                <div class="drift-zoom-badge">
+                  <span aria-hidden="true">🔍</span>
+                  <span>Tap Image to View Full Screen</span>
+                </div>
+              </div>
+              <p class="jawab-demo-note">
+                <span aria-hidden="true">ℹ️</span> Screenshots show demo data for a sample housing society.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 4 Feature Cards with Dedicated Production Screenshots -->
+        <div class="jawab-features-grid">
+
+          <!-- Feature 1: 3 Languages Auto-Reply -->
+          <article class="glass-card-3d jawab-feature-card" data-tilt data-tilt-max="4">
+            <div class="jawab-feature-media" role="button" tabindex="0" aria-label="Inspect AI Auto-Replies screenshot" data-open-jawab-gallery="1">
+              <img src="assets/images/jawab/02-chats-desktop.webp" alt="Jawab AI inbox showing an AI auto-reply in Roman Urdu to a property enquiry" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="jawab-media-zoom-chip">🔍 Zoom</span>
+            </div>
+            <div class="jawab-feature-body">
+              <h4>💬 AI Auto-Replies in 3 Languages</h4>
+              <p>Jawab AI replies instantly in Urdu, Roman Urdu and English using the business's own details. When it can't help, it hands the chat to a human and alerts the owner.</p>
+            </div>
+          </article>
+
+          <!-- Feature 2: Real-Time Team Inbox Dark Mode -->
+          <article class="glass-card-3d jawab-feature-card" data-tilt data-tilt-max="4">
+            <div class="jawab-feature-media" role="button" tabindex="0" aria-label="Inspect Real-Time Team Inbox Dark Mode screenshot" data-open-jawab-gallery="2">
+              <img src="assets/images/jawab/03-chats-desktop-dark.webp" alt="Jawab AI chat in dark mode with lead stage, tags and a paid booking" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="jawab-media-zoom-chip">🔍 Zoom</span>
+            </div>
+            <div class="jawab-feature-body">
+              <h4>📥 Real-Time Team Inbox</h4>
+              <p>Every WhatsApp chat sits in one live inbox, with lead stages, tags, unread counts, follow-up reminders, archive synced from the phone, and desktop alerts.</p>
+            </div>
+          </article>
+
+          <!-- Feature 3: Projects & Bookings (Dual Screenshots) -->
+          <article class="glass-card-3d jawab-feature-card" data-tilt data-tilt-max="4">
+            <div class="jawab-dual-media">
+              <div class="jawab-feature-media" role="button" tabindex="0" aria-label="Inspect Real-Estate Projects screenshot" data-open-jawab-gallery="3">
+                <img src="assets/images/jawab/04-projects-desktop.webp" alt="Real-estate projects with plot prices and payment plans in Jawab AI" width="1440" height="900" loading="lazy" decoding="async">
+                <span class="jawab-media-zoom-chip">Projects</span>
+              </div>
+              <div class="jawab-feature-media" role="button" tabindex="0" aria-label="Inspect Bookings & Payment Statuses screenshot" data-open-jawab-gallery="4">
+                <img src="assets/images/jawab/05-bookings-desktop.webp" alt="Jawab AI bookings page with pending, paid and completed statuses" width="1440" height="900" loading="lazy" decoding="async">
+                <span class="jawab-media-zoom-chip">Bookings</span>
+              </div>
+            </div>
+            <div class="jawab-feature-body">
+              <h4>📅 Projects, Bookings &amp; Campaigns</h4>
+              <p>Projects are listed with prices and payment plans, and chats turn into bookings that move from Pending to Paid to Completed. Bulk campaigns go out from a separate number with safe sending limits.</p>
+            </div>
+          </article>
+
+          <!-- Feature 4: Mobile WhatsApp Web Experience (Dual Mobile Screenshots) -->
+          <article class="glass-card-3d jawab-feature-card" data-tilt data-tilt-max="4">
+            <div class="jawab-dual-media jawab-dual-media--phones">
+              <div class="jawab-phone-thumb" role="button" tabindex="0" aria-label="Inspect Jawab AI mobile chat screenshot" data-open-jawab-gallery="5">
+                <img src="assets/images/jawab/06-chat-mobile.webp" alt="Jawab AI on mobile: AI answering an overseas buyer on WhatsApp" width="780" height="1688" loading="lazy" decoding="async">
+                <span class="jawab-media-zoom-chip">Mobile Chat</span>
+              </div>
+              <div class="jawab-phone-thumb" role="button" tabindex="0" aria-label="Inspect Jawab AI mobile home dashboard screenshot" data-open-jawab-gallery="6">
+                <img src="assets/images/jawab/07-home-mobile.webp" alt="Jawab AI dashboard home on a mobile phone" width="780" height="1688" loading="lazy" decoding="async">
+                <span class="jawab-media-zoom-chip">Mobile Home</span>
+              </div>
+            </div>
+            <div class="jawab-feature-body">
+              <h4>📱 Works Like WhatsApp Web, on Any Screen</h4>
+              <p>It connects by QR code or phone-number code and imports the last 30 days of chats. Each account's data is cleared when it logs out. It's fully responsive, from phones to 1920 px desktops.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Mini Case Study & Demo Data Disclaimer -->
+        <div class="glass-card-3d jawab-case-study" data-tilt data-tilt-max="3">
+          <div class="jawab-case-header">
+            <div>
+              <span class="pill-badge" style="margin-bottom: 6px;">🏘️ Pilot Case Study</span>
+              <h3>Real-World Pilot Impact</h3>
+            </div>
+            <button type="button" class="btn-glass btn-sm" data-open-jawab-gallery="7">
+              <span>🌙 Inspect Dark Dashboard &amp; All 8 Views</span>
+            </button>
+          </div>
+          <div class="jawab-case-grid">
+            <div class="jawab-case-item">
+              <span class="jawab-case-label">Client</span>
+              <p>A real-estate business in Lahore, Pakistan (pilot)</p>
+            </div>
+            <div class="jawab-case-item">
+              <span class="jawab-case-label">Problem</span>
+              <p>WhatsApp leads went unanswered after office hours and in busy periods, and chats, bookings and follow-ups were scattered across phones.</p>
+            </div>
+            <div class="jawab-case-item">
+              <span class="jawab-case-label">Solution</span>
+              <p>Jawab AI answers every enquiry instantly in the customer's language, collects booking details, reminds the team to follow up, and gives the owner one dashboard for all WhatsApp activity.</p>
+            </div>
+            <div class="jawab-case-item">
+              <span class="jawab-case-label">Status</span>
+              <p>Pilot with a real-estate client; going live soon.</p>
+            </div>
+          </div>
+          <p class="jawab-demo-note" style="margin-top: 12px; text-align: center;">
+            <span aria-hidden="true">ℹ️</span> Screenshots show demo data for a sample housing society.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. FLAGSHIP AI-ENGINEERED DESKTOP APP: DRIFT (.NET 8 / WPF)
          Uses `heavy-section-deferred` (content-visibility: auto) and showcases
          the real `driftapp.webp` Windows UI photo uploaded by Hannan!
          ==================================================================== -->
@@ -1803,13 +2019,13 @@
   </dialog>
 
   <!-- ====================================================================
-       FULL-SCREEN HIGH-RES IMAGE LIGHTBOX DIALOG (FOR DRIFT APP UI & PREVIEWS)
+       FULL-SCREEN HIGH-RES IMAGE LIGHTBOX & 8-VIEW GALLERY DIALOG
        Compliant with modern-web-guidance `dialog` & `light-dismiss-a-dialog`
        ==================================================================== -->
   <dialog id="image-lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-dialog-title">
     <div class="dialog-header">
       <div>
-        <span class="pill-badge" style="margin-bottom: 4px;">🔍 Full-Resolution UI Inspection</span>
+        <span id="lightbox-dialog-badge" class="pill-badge" style="margin-bottom: 4px;">🔍 Full-Resolution UI Inspection</span>
         <h1 id="lightbox-dialog-title">Drift — Windows Desktop Application UI</h1>
       </div>
       <form method="dialog">
@@ -1817,13 +2033,19 @@
       </form>
     </div>
     <div class="dialog-body lightbox-dialog-body">
+      <div class="lightbox-gallery-toolbar" id="lightbox-gallery-toolbar" hidden>
+        <button type="button" class="deck-nav-btn" id="lightbox-prev-btn" aria-label="Previous screenshot">← Prev</button>
+        <span class="deck-counter-badge" id="lightbox-counter-text">Screenshot 1 / 8</span>
+        <button type="button" class="deck-nav-btn" id="lightbox-next-btn" aria-label="Next screenshot">Next →</button>
+      </div>
       <div class="lightbox-img-stage">
-        <img id="lightbox-dialog-img" src="assets/images/sites/driftapp.webp" alt="Full resolution application screenshot" width="1200" height="632" decoding="async">
+        <img id="lightbox-dialog-img" src="assets/images/sites/driftapp.webp" alt="Full resolution application screenshot" width="1440" height="900" decoding="async">
       </div>
       <p id="lightbox-dialog-caption" class="lightbox-caption"></p>
+      <div class="lightbox-thumbs" id="lightbox-thumbs" hidden aria-label="Jawab AI Screenshot Gallery Thumbnails"></div>
       <div class="lightbox-footer-actions">
         <a href="https://github.com/saas-codepilot/Drift" id="lightbox-action-link" target="_blank" rel="noopener" class="btn-glass btn-primary-aurora btn-sm">
-          <span>View Repository on GitHub ↗</span>
+          <span id="lightbox-action-text">View Repository on GitHub ↗</span>
         </a>
         <form method="dialog">
           <button type="submit" class="btn-glass btn-sm">Done Inspecting</button>
@@ -1842,7 +2064,7 @@
   </button>
 
   <!-- Main Portfolio Interactive Engine (Cache-Busted) -->
-  <script src="assets/js/main.js?v=4.1" defer></script>
+  <script src="assets/js/main.js?v=5.0" defer></script>
   <!-- Three.js CDN for 3D Spatial Cosmos Background (Non-Blocking Async) -->
   <script id="three-cdn-script" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" async></script>
 </body>
